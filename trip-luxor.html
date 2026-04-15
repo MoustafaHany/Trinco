@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luxor — Trip details</title>
+<link rel="preload" as="image" href="Images/background.webp">
+<link rel="stylesheet" href="style.css">
+<script defer src="script.js"></script>
+</head>
+<body>
+
+<nav>
+    <div class="logo">
+        <img src="Icon.jpg" alt="Trinco Logo">
+        <h2>Trinco</h2>
+    </div>
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="booking.html">Booking</a>
+        <a href="result.html">Result</a>
+        <a href="login.html">Login</a>
+        <button class="theme-btn" onclick="toggleDark()">🌙</button>
+    </div>
+</nav>
+
+<section class="featured-trip">
+    <article class="featured-trip-card">
+        <img src="Images/Luxor2.jpg" alt="Ancient columns at Karnak Temple, Luxor" width="800" height="600" loading="eager" decoding="async">
+        <div class="featured-trip-content">
+            <h2>Luxor</h2>
+            <p>Built on the site of ancient Thebes, Luxor is often called the world’s greatest open-air museum. The east bank shines with living temples; the west bank holds royal tombs and desert cliffs — all along a timeless stretch of the Nile.</p>
+            <p><strong>Best for:</strong> anyone fascinated by pharaohs, monumental temples, and tombs carved into the mountains.</p>
+            <p><strong>Price:</strong> Starting from 420 USD per person</p>
+            <h3>Highlights</h3>
+            <ul>
+                <li>Karnak Temple complex — columns, avenues, and vast courtyards</li>
+                <li>Luxor Temple — especially striking when lit at night</li>
+                <li>Valley of the Kings — royal tombs including Tutankhamun’s</li>
+                <li>Temple of Hatshepsut at Deir el-Bahari — terraces against the cliffs</li>
+                <li>Colossi of Memnon — iconic twin statues at the west-bank approach</li>
+                <li>Optional sunrise hot-air balloon over the Nile and temples</li>
+            </ul>
+            <p class="featured-trip-lead">Typical stays range from <strong>3–4 days</strong> to cover both banks without rushing.</p>
+            <div class="trip-detail-actions">
+                <a class="btn" href="booking.html?city=Luxor&budget=420">Book this trip</a>
+                <a class="btn btn-secondary" href="index.html">Back to destinations</a>
+            </div>
+        </div>
+    </article>
+</section>
+
+<section class="video after-featured">
+    <h2>Preview — Luxor</h2>
+    <p class="video-intro">Short clip from the destination video collection</p>
+    <div class="video-grid video-grid-single">
+        <article class="video-card">
+            <h3>Luxor</h3>
+            <div class="video-card-media">
+                <video controls preload="metadata" playsinline poster="Images/Luxor2.jpg">
+                    <source src="Videos/Luxor.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+        </article>
+    </div>
+</section>
+
+</body>
+</html>

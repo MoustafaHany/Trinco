@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Booking</title>
+<link rel="preload" as="image" href="Images/background.webp">
+<link rel="stylesheet" href="style.css">
+<script defer src="script.js"></script>
+</head>
+<body>
+
+<nav>
+    <div class="logo">
+        <img src="Icon.jpg" alt="Trinco Logo">
+        <h2>Trinco</h2>
+    </div>
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="booking.html">Booking</a>
+        <a href="result.html">Result</a>
+        <a href="login.html">Login</a>
+        <button class="theme-btn" onclick="toggleDark()">🌙</button>
+    </div>
+</nav>
+
+<form id="bookingForm">
+    <h1>Prepare your next trip ✈️</h1>
+
+    <label for="name">Full Name</label>
+    <input type="text" id="name" required>
+
+    <label for="email">Email</label>
+    <input type="email" id="email" required>
+
+    <label for="phone">Phone</label>
+    <input type="tel" id="phone" required>
+
+    <label>Gender</label>
+    <div class="inline-options">
+        <label><input type="radio" name="gender" value="Male" required> Male</label>
+        <label><input type="radio" name="gender" value="Female"> Female</label>
+    </div>
+
+    <label for="arrivalDate">Arriving Date</label>
+    <input type="date" id="arrivalDate" required>
+
+    <label for="departureDate">Departure Date</label>
+    <input type="date" id="departureDate" required>
+
+    <label for="city">City</label>
+    <select id="city">
+        <option>Cairo</option>
+        <option>Alexandria</option>
+        <option>Luxor</option>
+        <option>Aswan</option>
+    </select>
+
+    <label for="travelers">Number of Travelers</label>
+    <input type="number" id="travelers" min="1" value="1" required>
+
+    <label for="budget">Budget (USD)</label>
+    <input type="number" id="budget" min="100" step="50" placeholder="Example: 1000">
+
+    <label for="paymentMethod">Payment Method</label>
+    <select id="paymentMethod" required>
+        <option value="">Choose payment method</option>
+        <option>Credit Card</option>
+        <option>Cash</option>
+        <option>Bank Transfer</option>
+        <option>Wallet</option>
+    </select>
+
+    <label>Services</label>
+    <div class="inline-options">
+        <label><input type="checkbox" name="services" value="Flight"> Flight</label>
+        <label><input type="checkbox" name="services" value="Hotel"> Hotel</label>
+        <label><input type="checkbox" name="services" value="Car"> Car</label>
+        <label><input type="checkbox" name="services" value="Tour Guide"> Tour Guide</label>
+    </div>
+
+    <label for="message">Message</label>
+    <textarea id="message" placeholder="Any notes for your trip..."></textarea>
+
+    <button type="submit">Submit</button>
+    <button type="reset">Reset</button>
+</form>
+
+<script>
+document.getElementById("bookingForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    const selectedGender = document.querySelector('input[name="gender"]:checked')?.value || "";
+    const selectedServices = Array.from(
+        document.querySelectorAll('input[name="services"]:checked')
+    ).map((service) => service.value);
+
+    const data = {
+        name: document.getElementById("name").value,
+        email: document.getElementById("email").value,
+        phone: document.getElementById("phone").value,
+        gender: selectedGender,
+        arrivalDate: document.getElementById("arrivalDate").value,
+        departureDate: document.getElementById("departureDate").value,
+        city: document.getElementById("city").value,
+        travelers: document.getElementById("travelers").value,
+        budget: document.getElementById("budget").value || "Not specified",
+        paymentMethod: document.getElementById("paymentMethod").value,
+        services: selectedServices,
+        message: document.getElementById("message").value,
+        submittedAt: new Date().toLocaleString()
+    };
+
+    saveBooking(data);
+    window.location.href = "result.html";
+});
+
+document.addEventListener("DOMContentLoaded", function () {
+    var params = new URLSearchParams(location.search);
+    var cityParam = params.get("city");
+    var budgetParam = params.get("budget");
+    var isEditMode = params.get("edit") === "1";
+    var citySelect = document.getElementById("city");
+    var travelersInput = document.getElementById("travelers");
+    var budgetInput = document.getElementById("budget");
+    var cityBasePrices = {
+        Cairo: 350,
+        Alexandria: 280,
+        Luxor: 420,
+        Aswan: 390
+    };
+    var baseBudget = 0;
+
+    function getSafeTravelersCount() {
+        var travelers = parseInt(travelersInput.value, 10);
+        return Number.isNaN(travelers) || travelers < 1 ? 1 : travelers;
+    }
+
+    function updateBudgetByTravelers() {
+        if (!baseBudget) return;
+        budgetInput.value = String(baseBudget * getSafeTravelersCount());
+    }
+
+    function setBaseBudgetFromCity() {
+        var cityPrice = cityBasePrices[citySelect.value];
+        if (cityPrice) {
+            baseBudget = cityPrice;
+        }
+    }
+
+    if (cityParam && citySelect) {
+        for (var i = 0; i < citySelect.options.length; i++) {
+            var opt = citySelect.options[i];
+            if (opt.value === cityParam || opt.textContent.trim() === cityParam) {
+                citySelect.selectedIndex = i;
+                break;
+            }
+        }
+    }
+
+    if (budgetParam && !isEditMode) {
+        baseBudget = parseInt(budgetParam, 10) || 0;
+        updateBudgetByTravelers();
+    } else if (!isEditMode) {
+        setBaseBudgetFromCity();
+        updateBudgetByTravelers();
+    }
+
+    if (!isEditMode) {
+        travelersInput.addEventListener("input", updateBudgetByTravelers);
+        citySelect.addEventListener("change", function () {
+            setBaseBudgetFromCity();
+            updateBudgetByTravelers();
+        });
+    }
+
+    if (!isEditMode) return;
+
+    var existingBooking = JSON.parse(localStorage.getItem("booking"));
+    if (!existingBooking) return;
+
+    document.getElementById("name").value = existingBooking.name || "";
+    document.getElementById("email").value = existingBooking.email || "";
+    document.getElementById("phone").value = existingBooking.phone || "";
+    document.getElementById("arrivalDate").value = existingBooking.arrivalDate || "";
+    document.getElementById("departureDate").value = existingBooking.departureDate || "";
+    document.getElementById("city").value = existingBooking.city || document.getElementById("city").value;
+    document.getElementById("travelers").value = existingBooking.travelers || "1";
+    document.getElementById("budget").value = existingBooking.budget === "Not specified" ? "" : (existingBooking.budget || "");
+    document.getElementById("paymentMethod").value = existingBooking.paymentMethod || "";
+    document.getElementById("message").value = existingBooking.message || "";
+
+    var existingBudget = parseInt(existingBooking.budget, 10);
+    var existingTravelers = parseInt(existingBooking.travelers, 10);
+    if (!Number.isNaN(existingBudget) && !Number.isNaN(existingTravelers) && existingTravelers > 0) {
+        baseBudget = Math.round(existingBudget / existingTravelers);
+    } else {
+        setBaseBudgetFromCity();
+    }
+    updateBudgetByTravelers();
+
+    travelersInput.addEventListener("input", updateBudgetByTravelers);
+    citySelect.addEventListener("change", function () {
+        setBaseBudgetFromCity();
+        updateBudgetByTravelers();
+    });
+
+    if (existingBooking.gender) {
+        var genderInput = document.querySelector('input[name="gender"][value="' + existingBooking.gender + '"]');
+        if (genderInput) genderInput.checked = true;
+    }
+
+    if (Array.isArray(existingBooking.services)) {
+        var serviceInputs = document.querySelectorAll('input[name="services"]');
+        serviceInputs.forEach(function (input) {
+            input.checked = existingBooking.services.includes(input.value);
+        });
+    }
+
+    var submitButton = document.querySelector('#bookingForm button[type="submit"]');
+    if (submitButton) {
+        submitButton.textContent = "Save Changes";
+    }
+});
+</script>
+
+</body>
+</html>

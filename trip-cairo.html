@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cairo — Trip details</title>
+<script>try{if(localStorage.getItem("darkMode")==="true")document.documentElement.classList.add("dark");}catch(e){}</script>
+<link rel="preload" as="image" href="Images/background.webp">
+<link rel="preload" as="image" href="Images/Pyramidas2.jpg">
+<link rel="stylesheet" href="style.css">
+<script defer src="script.js"></script>
+</head>
+<body>
+
+<nav>
+    <div class="logo">
+        <img src="Icon.jpg" alt="Trinco Logo">
+        <h2>Trinco</h2>
+    </div>
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="booking.html">Booking</a>
+        <a href="result.html">Result</a>
+        <a href="login.html">Login</a>
+        <button class="theme-btn" onclick="toggleDark()">🌙</button>
+    </div>
+</nav>
+
+<section class="featured-trip">
+    <article class="featured-trip-card">
+        <img src="Images/Pyramidas2.jpg" alt="Pyramids of Giza near Cairo" width="800" height="600" loading="eager" decoding="async">
+        <div class="featured-trip-content">
+            <h2>Cairo</h2>
+            <p>Egypt’s bustling capital sits on the Nile and blends thousands of years of history with a modern city rhythm. This trip focuses on the icons everyone comes for—plus room to wander markets and riverside neighborhoods at your own pace.</p>
+            <p><strong>Best for:</strong> first-time visitors, history lovers, and anyone who wants pyramids, museums, and city life in one stay.</p>
+            <p><strong>Price:</strong> Starting from 350 USD per person</p>
+            <h3>Highlights</h3>
+            <ul>
+                <li>Giza Plateau — Pyramids of Giza and the Sphinx</li>
+                <li>Egyptian Museum (Tahrir) — royal treasures and ancient artifacts</li>
+                <li>Khan el-Khalili bazaar — spices, crafts, and café culture</li>
+                <li>Nile Corniche — walks, feluccas, or an evening dinner cruise</li>
+                <li>Islamic Cairo — mosques, gates, and historic streets</li>
+            </ul>
+            <p class="featured-trip-lead">Typical stays range from <strong>3–5 days</strong> to combine the main sites with rest and optional day trips.</p>
+            <div class="trip-detail-actions">
+                <a class="btn" href="booking.html?city=Cairo&budget=350">Book this trip</a>
+                <a class="btn btn-secondary" href="index.html">Back to destinations</a>
+            </div>
+        </div>
+    </article>
+</section>
+
+<section class="video after-featured">
+    <h2>Preview — Cairo &amp; Pyramids</h2>
+    <p class="video-intro">Short clip from the destination video collection</p>
+    <div class="video-grid video-grid-single">
+        <article class="video-card">
+            <h3>Cairo — Pyramids</h3>
+            <div class="video-card-media">
+                <video controls preload="metadata" playsinline poster="Images/Pyramidas2.jpg">
+                    <source src="Videos/Pyramidas2.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+        </article>
+    </div>
+</section>
+
+</body>
+</html>

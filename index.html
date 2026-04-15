@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home</title>
+<link rel="preload" as="image" href="Images/background.webp">
+<link rel="stylesheet" href="style.css">
+<script defer src="script.js"></script>
+</head>
+<body>
+<nav>
+    <div class="logo">
+        <img src="Icon.jpg" alt="Trinco Logo">
+        <h2>Trinco</h2>
+    </div>
+    
+    <div>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="#">Contact</a>
+        <a href="booking.html">Booking</a>
+        <button onclick="toggleDark()">🌙</button>
+    </div>
+</nav>
+<section class="hero">
+    <h1>Start Your Journey ✈️</h1>
+    <p>Discover amazing places with us</p>
+    <a class="btn" href="booking.html">Book Now</a>
+</section>
+
+<section class="items">
+    <h2>Popular Destinations</h2>
+    <div class="grid">
+        <a href="trip-cairo.html" class="dest-card-link">
+        <article class="dest-card">
+            <div class="dest-card-img">
+                <img src="Images/Pyramidas1.jpg" alt="Pyramids of Giza near Cairo" width="800" height="600" loading="eager" decoding="async" fetchpriority="high">
+            </div>
+            <div class="dest-card-body">
+                <h3>Cairo</h3>
+                <p>Egypt’s capital: ancient pyramids, the Egyptian Museum, and lively markets along the Nile.</p>
+                <p><strong>Starting from: 350 USD</strong></p>
+            </div>
+        </article>
+        </a>
+        <a href="trip-alexandria.html" class="dest-card-link">
+        <article class="dest-card">
+            <div class="dest-card-img">
+                <img src="Images/Alex1.jpg" alt="Alexandria citadel and Mediterranean coast" width="800" height="600" loading="eager" decoding="async">
+            </div>
+            <div class="dest-card-body">
+                <h3>Alexandria</h3>
+                <p>Mediterranean charm, the modern library, Qaitbay Citadel, and fresh seafood by the sea.</p>
+                <p><strong>Starting from: 280 USD</strong></p>
+            </div>
+        </article>
+        </a>
+        <a href="trip-luxor.html" class="dest-card-link">
+        <article class="dest-card">
+            <div class="dest-card-img">
+                <img src="Images/Luxor1.jpg" alt="Ancient columns at Karnak Temple, Luxor" width="800" height="600" loading="eager" decoding="async">
+            </div>
+            <div class="dest-card-body">
+                <h3>Luxor</h3>
+                <p>Open-air museum of pharaohs: Karnak, the Valley of the Kings, and temple-lined avenues.</p>
+                <p><strong>Starting from: 420 USD</strong></p>
+            </div>
+        </article>
+        </a>
+        <a href="trip-aswan.html" class="dest-card-link">
+        <article class="dest-card">
+            <div class="dest-card-img">
+                <img src="Images/Aswan.jpg" alt="Felucca boats on the Nile at Aswan" width="800" height="600" loading="eager" decoding="async">
+            </div>
+            <div class="dest-card-body">
+                <h3>Aswan</h3>
+                <p>Relaxed Nile views, Philae Temple, Nubian villages, and felucca rides at golden hour.</p>
+                <p><strong>Starting from: 390 USD</strong></p>
+            </div>
+        </article>
+        </a>
+    </div>
+</section>
+
+<section class="video">
+    <h2>Destination Videos</h2>
+    <p class="video-intro">Clips from Cairo, Alexandria, Luxor, and Aswan</p>
+    <div class="video-grid">
+        <article class="video-card">
+            <h3><a href="trip-cairo.html" class="video-card-title-link">Cairo — Pyramids</a></h3>
+            <div class="video-card-media">
+                <video controls preload="metadata" playsinline poster="Images/Pyramidas1.jpg">
+                    <source src="Videos/Pyramidas1.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+        </article>
+        <article class="video-card">
+            <h3>Alexandria</h3>
+            <div class="video-card-media">
+                <video controls preload="none" playsinline poster="Images/Alex1.jpg">
+                    <source src="Videos/Alex.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+        </article>
+        <article class="video-card">
+            <h3><a href="trip-luxor.html" class="video-card-title-link">Luxor</a></h3>
+            <div class="video-card-media">
+                <video controls preload="none" playsinline poster="Images/Luxor1.jpg">
+                    <source src="Videos/Luxor.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+        </article>
+        <article class="video-card">
+            <h3><a href="trip-aswan.html" class="video-card-title-link">Aswan</a></h3>
+            <div class="video-card-media">
+                <video controls preload="none" playsinline poster="Images/Aswan.jpg">
+                    <source src="Videos/Aswan1.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+        </article>
+    </div>
+</section>
+</body>
+</html>

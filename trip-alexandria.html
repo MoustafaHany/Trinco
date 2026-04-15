@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alexandria — Trip details</title>
+<script>try{if(localStorage.getItem("darkMode")==="true")document.documentElement.classList.add("dark");}catch(e){}</script>
+<link rel="preload" as="image" href="Images/background.webp">
+<link rel="preload" as="image" href="Images/Alex2.jpg">
+<link rel="stylesheet" href="style.css">
+<script defer src="script.js"></script>
+</head>
+<body>
+
+<nav>
+    <div class="logo">
+        <img src="Icon.jpg" alt="Trinco Logo">
+        <h2>Trinco</h2>
+    </div>
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="booking.html">Booking</a>
+        <a href="result.html">Result</a>
+        <a href="login.html">Login</a>
+        <button class="theme-btn" onclick="toggleDark()">🌙</button>
+    </div>
+</nav>
+
+<section class="featured-trip">
+    <article class="featured-trip-card">
+        <img src="Images/Alex2.jpg" alt="Alexandria citadel and Mediterranean coast" width="800" height="600" loading="eager" decoding="async">
+        <div class="featured-trip-content">
+            <h2>Alexandria</h2>
+            <p>Egypt’s Mediterranean jewel mixes sea breezes with layers of Greek, Roman, and modern Egyptian history. Stroll the Corniche, explore fortresses and libraries, and pause for coffee or fresh fish overlooking the water.</p>
+            <p><strong>Best for:</strong> coastal relaxation, bibliophiles, and travelers who want history without the desert heat of Upper Egypt.</p>
+            <p><strong>Price:</strong> Starting from 280 USD per person</p>
+            <h3>Highlights</h3>
+            <ul>
+                <li>Bibliotheca Alexandrina — striking architecture and exhibitions</li>
+                <li>Citadel of Qaitbay — fortress on the site of the ancient lighthouse</li>
+                <li>Corniche &amp; harbor — walks, cafés, and sunset views</li>
+                <li>Catacombs of Kom el Shoqafa — underground tombs blending styles</li>
+                <li>Montaza Palace gardens — sea-facing parks and royal grounds</li>
+            </ul>
+            <p class="featured-trip-lead">Typical stays range from <strong>2–4 days</strong> to enjoy the city and a slower coastal rhythm.</p>
+            <div class="trip-detail-actions">
+                <a class="btn" href="booking.html?city=Alexandria&budget=280">Book this trip</a>
+                <a class="btn btn-secondary" href="index.html">Back to destinations</a>
+            </div>
+        </div>
+    </article>
+</section>
+
+<section class="video after-featured">
+    <h2>Preview — Alexandria</h2>
+    <p class="video-intro">Short clip from the destination video collection</p>
+    <div class="video-grid video-grid-single">
+        <article class="video-card">
+            <h3>Alexandria</h3>
+            <div class="video-card-media">
+                <video controls preload="metadata" playsinline poster="Images/Alex2.jpg">
+                    <source src="Videos/Alex.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+        </article>
+    </div>
+</section>
+
+</body>
+</html>

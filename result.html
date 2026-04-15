@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Result</title>
+<link rel="preload" as="image" href="Images/background.webp">
+<link rel="stylesheet" href="style.css">
+<script defer src="script.js"></script>
+</head>
+<body>
+
+<nav>
+    <div class="logo">
+        <img src="Icon.jpg" alt="Trinco Logo">
+        <h2>Trinco</h2>
+    </div>
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="booking.html">Booking</a>
+        <a href="result.html">Result</a>
+        <a href="login.html">Login</a>
+        <button class="theme-btn" onclick="toggleDark()">🌙</button>
+    </div>
+</nav>
+
+<div id="resultContainer"></div>
+
+<script>
+const data = JSON.parse(localStorage.getItem("booking"));
+const container = document.getElementById("resultContainer");
+
+if (data) {
+    const services = data.services && data.services.length
+        ? data.services.join(", ")
+        : "No extra services selected";
+
+    container.innerHTML = `
+        <section class="result-wrapper">
+            <div class="result-header">
+                <h1>Trip Request Summary</h1>
+                <p>Your booking information has been saved successfully.</p>
+            </div>
+
+            <div class="result-grid">
+                <div class="result-item"><span>Name</span><strong>${data.name}</strong></div>
+                <div class="result-item"><span>Email</span><strong>${data.email}</strong></div>
+                <div class="result-item"><span>Phone</span><strong>${data.phone}</strong></div>
+                <div class="result-item"><span>Gender</span><strong>${data.gender || "Not selected"}</strong></div>
+                <div class="result-item"><span>Arriving Date</span><strong>${data.arrivalDate || "-"}</strong></div>
+                <div class="result-item"><span>Departure Date</span><strong>${data.departureDate || "-"}</strong></div>
+                <div class="result-item"><span>City</span><strong>${data.city}</strong></div>
+                <div class="result-item"><span>Travelers</span><strong>${data.travelers || "1"}</strong></div>
+                <div class="result-item"><span>Budget</span><strong>${data.budget}</strong></div>
+                <div class="result-item"><span>Payment Method</span><strong>${data.paymentMethod || "Not selected"}</strong></div>
+                <div class="result-item full"><span>Services</span><strong>${services}</strong></div>
+                <div class="result-item full"><span>Message</span><strong>${data.message || "No message provided."}</strong></div>
+                <div class="result-item full submit-time"><span>Submit Time</span><strong>${data.submittedAt || "-"}</strong></div>
+            </div>
+
+            <div class="result-actions">
+                <button onclick="deleteBooking()">Delete Booking</button>
+                <a class="btn" href="booking.html?edit=1">Edit Booking</a>
+            </div>
+        </section>
+    `;
+} else {
+    container.innerHTML = `
+        <div class="card">
+            <h2>No booking found</h2>
+            <p>Please submit a booking form first.</p>
+            <a class="btn" href="booking.html">Go To Booking</a>
+        </div>
+    `;
+}
+</script>
+
+</body>
+</html>
